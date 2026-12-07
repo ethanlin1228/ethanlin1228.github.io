@@ -9,10 +9,10 @@
 <style>
 /* VOICE personal page, confident and sporty but tidy: a student who models data and pitches to leadership
    IDEA a game-night box score: the hero is the scoreboard of his NBA model, the rest reads like a stat sheet
-   PICTURE a big scoreboard chart: MAE of 3 baselines vs 4 XGBoost builds, best model lit in the accent
+   PICTURE Ethan's portrait with an orange offset frame; the model scoreboard leads the projects
    COLOUR night arena: near-black ground, deep brown-black hero, basketball orange accent, electric blue on the winning numbers
    TYPE Archivo 900 for name and figures, Inter for text
-   LAYOUT name across the top of the orange band, scoreboard full width beneath; phone stacks name, board, links */
+   LAYOUT about-me hero: photo left, name, story, facts and links right; scoreboard opens the projects section; phone stacks photo then text */
 :root{color-scheme:dark;--bg:#0e0c0b;--ink:#f4efea;--mute:#b3aaa2;--line:#2c2724;--card:#171412;--or:#f26a1b;--or-ink:#1a0d04;--board:#090807;--hero:#1b1410;--blue:#6d8bff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -95,26 +95,49 @@ footer .btn.solid{background:var(--or);border-color:var(--or);color:var(--or-ink
 .addr{font-size:14px;color:#b3aaa2;margin-top:10px}
 @media(max-width:900px){.top,.sec-h,.feat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a{font-size:14px}nav b{width:100%}.r{grid-template-columns:minmax(0,1fr) 3em;gap:4px 10px}.r .n{grid-column:1/-1;font-size:14px}.r .t{grid-column:1}.job{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
+.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 56px;align-items:center}
+.photo{margin:0 12px 12px 0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:12px 12px 0 var(--or)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:scale(1.3);transform-origin:50% 48%}
+.me .name{font-size:clamp(52px,8vw,104px);margin-bottom:20px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:22px 0 26px;padding:18px 0;border-block:1px solid #3a2a20}
+.facts div{font-size:14px;color:var(--mute)}
+.facts b{display:block;color:var(--ink);font-size:17px;font-family:Archivo,Inter,sans-serif}
+@media(max-width:760px){.me{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:1/1;max-width:440px}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><b>Ethan Lin</b><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 
-<header class="hero band">
-  <div class="wrap">
-    <div class="top">
+<header class="hero band" id="top">
+  <div class="wrap me">
+    <figure class="photo"><img src="ethan.jpg" alt="Ethan Lin smiling in a navy suit and striped tie"></figure>
+    <div>
       <h1 class="name">Ethan <span>Lin</span></h1>
-      <div>
-        <p class="lede">Cognitive Science (Machine Learning &amp; Neural Computation) student at UC San Diego. I build sports models in Python, turn survey data into strategy, and once ran a music nonprofit chapter for 800+ kids.</p>
-        <div class="links">
-          <a class="btn solid" href="https://github.com/ethanlin1228">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/ethan-lin2">LinkedIn</a>
-          <a class="btn" href="#contact">Email</a>
-        </div>
+      <p class="lede">I'm a Cognitive Science student at UC San Diego, specializing in Machine Learning and Neural Computation. I like problems where numbers meet people: forecasting NBA scoring, benchmarking campus operations, or pitching a stock to a room of judges.</p>
+      <p class="lede">Before college I launched the New Taipei City chapter of The Back to Bach Project, bringing music lessons to 800+ children. Away from work you'll find me on the golf course, at a basketball game, or playing classical music.</p>
+      <div class="facts">
+        <div><b>UC San Diego</b>B.S. Cognitive Science, ML &amp; Neural Computation</div>
+        <div><b>June 2028</b>Expected graduation</div>
+        <div><b>San Diego, CA</b>Based in</div>
+        <div><b>English, Mandarin</b>Native in both</div>
+      </div>
+      <div class="links">
+        <a class="btn solid" href="https://github.com/ethanlin1228">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ethan-lin2">LinkedIn</a>
+        <a class="btn" href="#contact">Email</a>
       </div>
     </div>
+  </div>
+</header>
 
-    <section class="board" aria-label="NBA points model results">
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Featured project: NBA Player Points Predictor</h2>
+      <p>Eclipse Sports Analytics at UC San Diego, Group E · Oct 2026 to present. Predicts how many points a player will score using only what is known before tipoff, and serves it through an interactive site.</p>
+    </div>
+    <section class="board" style="margin-bottom:36px" aria-label="NBA points model results">
       <div class="bhead">
         <h3>My NBA model beats every season-average baseline</h3>
         <p>Mean absolute error, points per game · 2023-24 held-out season · lower is better</p>
@@ -127,15 +150,6 @@ footer .btn.solid{background:var(--or);border-color:var(--or);color:var(--or-ink
         <div><b>27</b>XGBoost configs tuned</div>
       </div>
     </section>
-  </div>
-</header>
-
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Featured project: NBA Player Points Predictor</h2>
-      <p>Eclipse Sports Analytics at UC San Diego, Group E · Oct 2026 to present. Predicts how many points a player will score using only what is known before tipoff, and serves it through an interactive site.</p>
-    </div>
     <div class="feat">
       <div>
         <p><strong>Research question.</strong> How much do opponent matchup, usage rate and teammate availability improve a points forecast beyond a player's recent scoring form?</p>
