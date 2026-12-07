@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Lin Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal page, confident and sporty but tidy: a student who models data and pitches to leadership
+   IDEA a game-night box score: the hero is the scoreboard of his NBA model, the rest reads like a stat sheet
+   PICTURE a big scoreboard chart: MAE of 3 baselines vs 4 XGBoost builds, best model lit in the accent
+   COLOUR night arena: near-black ground, deep brown-black hero, basketball orange accent, electric blue on the winning numbers
+   TYPE Archivo 900 for name and figures, Inter for text
+   LAYOUT name across the top of the orange band, scoreboard full width beneath; phone stacks name, board, links */
+:root{color-scheme:dark;--bg:#0e0c0b;--ink:#f4efea;--mute:#b3aaa2;--line:#2c2724;--card:#171412;--or:#f26a1b;--or-ink:#1a0d04;--board:#090807;--hero:#1b1410;--blue:#6d8bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.big{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900;text-wrap:balance}
+h3{font-size:20px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--ink);border-bottom:2px solid var(--or)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:Archivo,sans-serif;font-weight:900;font-size:18px;margin-right:auto;color:var(--or)}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.hero{background:radial-gradient(ellipse at 85% 0%,#3a2014 0%,var(--hero) 55%);color:var(--ink)}
+.name span{color:var(--or)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}
+.name{font-size:clamp(56px,10vw,124px);font-weight:900}
+.lede{font-size:18px;max-width:34em;margin:0 0 16px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font-weight:600;text-decoration:none;background:transparent}
+.btn.solid{background:var(--or);border-color:var(--or);color:var(--or-ink)}
+.btn:hover,.btn:focus-visible{background:#fff;color:var(--or-ink);outline:none}
+.board{background:var(--board);color:#f4efea;border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:0 0 0 1px #3a2a20 inset,0 0 0 6px #120e0c inset}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:16px}
+.bhead h3{font-size:clamp(20px,2.4vw,26px)}
+.bhead p{margin:0;color:#b3aaa2;font-size:14px}
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 3.4em;gap:14px;align-items:center;font-size:15px}
+.r .t{height:26px;background:#231d19;border-radius:4px;overflow:hidden}
+.r .f{height:100%;background:#5a4f47;border-radius:4px;transform-origin:left;animation:grow .9s ease-out both}
+.r.x .f{background:#f26a1b}
+.r.best .f{background:#6d8bff}
+.r .v{font-family:Archivo,sans-serif;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r.best .v,.r.best .n{color:#9fb3ff;font-weight:700}
+.sep{border-top:1px dashed #3a312b;margin:4px 0}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #3a312b}
+.score div{font-size:13px;color:#b3aaa2}
+.score b{display:block;font-family:Archivo,sans-serif;font-size:clamp(26px,3.4vw,36px);color:#fff;line-height:1.1}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.r .f{animation:none}html{scroll-behavior:auto}}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.sec-h p{margin:0;color:var(--mute);max-width:40em}
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px}
+.feat ul{padding-left:20px;margin:12px 0 18px}
+.feat li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--or) 16%,transparent);border:1px solid color-mix(in srgb,var(--or) 45%,transparent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+.rule{margin-top:16px;padding:14px 16px;border-left:4px solid var(--or);background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(34px,4vw,44px);color:var(--or);line-height:1}
+.card .k small{font-size:15px;color:var(--mute);font-weight:500;margin-left:6px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.card .when{font-size:13px;color:var(--mute);margin-top:auto;padding-top:6px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.job{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.job .d{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
+.job .d span{display:block;font-family:Inter,sans-serif;font-weight:400;color:var(--mute);font-size:14px;white-space:normal}
+.job h3 em{font-style:normal;font-weight:500;color:var(--mute);font-family:Inter,sans-serif;font-size:16px}
+.job ul{margin:8px 0 0;padding-left:20px}
+.job li{margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:32px 48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--bg)}
+.gpa{font-family:Archivo,sans-serif;font-weight:900;font-size:56px;color:var(--or);line-height:1}
+footer{background:var(--hero);color:#f4efea;border-top:2px solid var(--or)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+footer h2{color:#fff}
+footer p{color:#b3aaa2;margin:10px 0 0}
+footer .btn{border-color:#f4efea;color:#f4efea}
+footer .btn.solid{background:var(--or);border-color:var(--or);color:var(--or-ink)}
+.addr{font-size:14px;color:#b3aaa2;margin-top:10px}
+@media(max-width:900px){.top,.sec-h,.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{font-size:14px}nav b{width:100%}.r{grid-template-columns:minmax(0,1fr) 3em;gap:4px 10px}.r .n{grid-column:1/-1;font-size:14px}.r .t{grid-column:1}.job{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Ethan Lin</b><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <h1 class="name">Ethan <span>Lin</span></h1>
+      <div>
+        <p class="lede">Cognitive Science (Machine Learning &amp; Neural Computation) student at UC San Diego. I build sports models in Python, turn survey data into strategy, and once ran a music nonprofit chapter for 800+ kids.</p>
+        <div class="links">
+          <a class="btn solid" href="https://github.com/ethanlin1228">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/ethan-lin2">LinkedIn</a>
+          <a class="btn" href="#contact">Email</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="board" aria-label="NBA points model results">
+      <div class="bhead">
+        <h3>My NBA model beats every season-average baseline</h3>
+        <p>Mean absolute error, points per game · 2023-24 held-out season · lower is better</p>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="score">
+        <div><b>4.48</b>best MAE (XGBoost D)</div>
+        <div><b>−3.4%</b>error vs season average</div>
+        <div><b>25,904</b>held-out player-games</div>
+        <div><b>27</b>XGBoost configs tuned</div>
+      </div>
+    </section>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Featured project: NBA Player Points Predictor</h2>
+      <p>Eclipse Sports Analytics at UC San Diego, Group E · Oct 2026 to present. Predicts how many points a player will score using only what is known before tipoff, and serves it through an interactive site.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <p><strong>Research question.</strong> How much do opponent matchup, usage rate and teammate availability improve a points forecast beyond a player's recent scoring form?</p>
+        <ul>
+          <li>Engineered position-specific defensive features and tuned 27 XGBoost configurations; the best model cut MAE 3.4% below a season-average baseline on 25,904 held-out games.</li>
+          <li>Expanded the player-game dataset with two more seasons (2024-25, 2025-26) via <code>nba_api</code>, and audited missing values, duplicates and outliers in Python.</li>
+          <li>Ran an ablation across four feature groups, with chronological train / validation / test splits (2015-22 / 2022-23 / 2023-24).</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">XGBoost</span><span class="tag">Jupyter</span><span class="tag">nba_api</span><span class="tag">Feature engineering</span></div>
+        <a class="btn solid" style="border-color:var(--ink);background:var(--ink);color:var(--bg)" href="https://github.com/ethanlin1228/eclipse-nba-points">View on GitHub</a>
+      </div>
+      <div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Feature group</th><th>What goes in</th></tr></thead>
+            <tbody>
+              <tr><td>Form</td><td>Points over last 5 / 10 games and season, minutes, shot attempts, starter rate</td></tr>
+              <tr><td>Matchup</td><td>Opponent defensive rating and pace, home / away, rest days, back-to-backs</td></tr>
+              <tr><td>Usage</td><td>Usage rate last 5 / 10 and season, true shooting last 10</td></tr>
+              <tr><td>Teammates</td><td>Minutes, usage and count of regular teammates who are out</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rule"><strong>The one rule:</strong> every feature must be computable before the game starts. Rolling stats are shifted one game, so a game never feeds its own prediction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>More projects</h2>
+      <p>Finance, baseball analytics and consulting work, each with numbers that drove the recommendation.</p>
+    </div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Experience</h2>
+      <p>Consulting, nonprofit leadership and a startup internship across San Diego, Taipei and Singapore.</p>
+    </div>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <h3 style="margin-top:18px">University of California, San Diego</h3>
+      <p style="margin:6px 0 14px">B.S. Cognitive Science, Machine Learning and Neural Computation · expected June 2028</p>
+      <div class="gpa">3.60</div>
+      <p style="margin:4px 0 0;color:var(--mute)">Major GPA · Provost Honors</p>
+      <h3 style="margin-top:24px">Clubs and societies</h3>
+      <div class="chips" id="clubs"></div>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <div class="chips" id="skills"></div>
+      <h3 style="margin-top:24px">Languages</h3>
+      <div class="chips"><span class="chip">English (native)</span><span class="chip">Mandarin (native)</span></div>
+      <h3 style="margin-top:24px">Off the court of work</h3>
+      <div class="chips" id="hobbies"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk analytics, strategy or basketball.</h2>
+      <p>Open to data, sports analytics and consulting internships.</p>
+      <p class="addr">etl021@ucsd.edu · linkedin.com/in/ethan-lin2 · github.com/ethanlin1228</p>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="mailto:etl021@ucsd.edu">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/ethan-lin2">LinkedIn</a>
+      <a class="btn" href="https://github.com/ethanlin1228">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const models=[
+    ["Last-5 game average",4.77,"b"],["Last-10 game average",4.67,"b"],["Season-to-date average",4.64,"b"],
+    ["XGBoost A: form",4.51,"x"],["XGBoost B: + matchup",4.52,"x"],["XGBoost C: + usage",4.50,"x"],["XGBoost D: + teammates out",4.48,"x best"]
+  ];
+  const lo=4.3,hi=4.8;
+  document.getElementById("rows").innerHTML=models.map((m,i)=>
+    (i===3?'<div class="sep"></div>':'')+
+    `<div class="r ${m[2]==="b"?"":m[2]}"><span class="n">${m[0]}</span><div class="t"><div class="f" style="width:${((m[1]-lo)/(hi-lo)*100).toFixed(1)}%;animation-delay:${i*70}ms"></div></div><span class="v">${m[1].toFixed(2)}</span></div>`
+  ).join("");
+
+  const cards=[
+    ["11.58","P/E","Lululemon stock pitch","Research & Sustainability Committee, UCSD stock pitch competition. Assessed $10.58B revenue, $20.20B market cap and an 11.79% margin, forecast EBITDA changes and flagged material environmental risks.","Sep to Dec 2025"],
+    ["5","targets","MLB cost-per-WAR roster study","UCSB Sports Management Industry Academy. Three seasons of batting and salary data for 15+ players in Python and SQL; OPS+ and cost-per-WAR found five efficient targets under a $150M payroll.","Jun to Aug 2024"],
+    ["300+","responses","University Centers benchmarking","Triton Business Society data analyst on a 12-person pro bono team. Surveyed students, benchmarked 7 departments ($17.6M budget) against 4 UC peers, and delivered 4 recommendations.","Sep 2026 to present"]
+  ];
+  document.getElementById("cards").innerHTML=cards.map(c=>
+    `<article class="card"><div class="k">${c[0]}<small>${c[1]}</small></div><h3>${c[2]}</h3><p>${c[3]}</p><div class="when">${c[4]}</div></article>`).join("");
+
+  const jobs=[
+    ["Aug to Dec 2026","San Diego, CA","Triton Business Society","Strategy and Operations Consultant",["Assessed practices across 7 UC San Diego University Centers departments with a $17.6M annual budget.","Validated 300+ survey responses in Excel by standardizing categories and screening invalid submissions.","Benchmarked University Centers against 4 peer UC campuses and presented recommendations to senior leadership."]],
+    ["May 2023 to May 2025","New Taipei City","The Back to Bach Project","Regional Director",["Selected to launch and lead the New Taipei City chapter for strengths in music education and management.","Organized music theory and instrumental lessons for 800+ children, coordinating volunteers and operations.","Led 30+ school outreach events and recruited Taiwan chapter members, expanding student participation."]],
+    ["May to Aug 2023","Singapore","SmartStickies","Digital Content Intern",["Led QR-payment campaigns with fintech partners to promote in-store QR self-checkout.","Designed 35+ infographics on engagement and transaction trends for pitches to fintech and retail firms.","Analyzed 1,000+ NFC interaction records in Python to inform retail UX recommendations."]]
+  ];
+  document.getElementById("jobs").innerHTML=jobs.map(j=>
+    `<div class="job"><div class="d">${j[0]}<span>${j[1]}</span></div><div><h3>${j[2]} <em>· ${j[3]}</em></h3><ul>${j[4].map(b=>`<li>${b}</li>`).join("")}</ul></div></div>`).join("");
+
+  const chips=(id,a)=>document.getElementById(id).innerHTML=a.map(x=>`<span class="chip">${x}</span>`).join("");
+  chips("skills",["Python","SQL","R","XGBoost","pandas","Excel","HTML","Figma","Adobe Photoshop","Equity research"]);
+  chips("clubs",["Eclipse Sports Analytics","Engineering Innovators & Entrepreneurs","Taiwanese Student Association","Kesem","Club Table Tennis","Sigma Nu","Delta Sigma Pi"]);
+  chips("hobbies",["Basketball & the NBA","Golf","Running","Classical music","Country music","Charity work"]);
+}
+</script>
+</body>
+</html>
