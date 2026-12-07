@@ -10,10 +10,10 @@
 /* VOICE personal page, confident and sporty but tidy: a student who models data and pitches to leadership
    IDEA a game-night box score: the hero is the scoreboard of his NBA model, the rest reads like a stat sheet
    PICTURE Ethan's portrait in a plain frame; the model scoreboard leads the projects
-   COLOUR consulting palette: white and pale grey ground, navy ink, navy hero and footer, one sober blue accent used sparingly
+   COLOUR dark navy ground, white text, one muted gold accent used sparingly
    TYPE Archivo 900 for name and figures, Inter for text
    LAYOUT about-me hero: photo left, name, story, facts and links right; scoreboard opens the projects section; phone stacks photo then text */
-:root{color-scheme:light;--bg:#ffffff;--ink:#0b1f3a;--mute:#5b6b82;--line:#e3e8ef;--card:#f5f7fa;--or:#1f5fbf;--or-ink:#ffffff;--board:#0b1f3a;--hero:#0b1f3a;--on:#ffffff;--on-mute:#b8c4d6}
+:root{color-scheme:dark;--bg:#0e1a2f;--ink:#f2f5fa;--mute:#a9b6c9;--line:#22324d;--card:#122139;--or:#c9a227;--or-ink:#0e1a2f;--board:#0a1426;--hero:#0a1426;--on:#ffffff;--on-mute:#a9b6c9}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -38,18 +38,18 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
 .btn.solid{background:var(--or);border-color:var(--or);color:var(--or-ink)}
 .hero .btn.solid{border-color:var(--or)}
 .btn:hover,.btn:focus-visible{background:#fff;border-color:#fff;color:var(--ink);outline:2px solid var(--or);outline-offset:2px}
-.board{background:var(--board);color:var(--on);border-radius:12px;padding:clamp(18px,3vw,30px)}
+.board{background:var(--board);color:var(--on);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px)}
 .bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:16px}
 .bhead h3{font-size:clamp(20px,2.4vw,26px)}
 .bhead p{margin:0;color:var(--on-mute);font-size:14px}
 .rows{display:grid;gap:8px}
 .r{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 3.4em;gap:14px;align-items:center;font-size:15px}
-.r .t{height:26px;background:#162d50;border-radius:4px;overflow:hidden}
+.r .t{height:26px;background:#17284a;border-radius:4px;overflow:hidden}
 .r .f{height:100%;background:#4a5d7a;border-radius:4px;transform-origin:left;animation:grow .9s ease-out both}
 .r.x .f{background:#8ea2bf}
-.r.best .f{background:#4c8dff}
+.r.best .f{background:#c9a227}
 .r .v{font-family:Archivo,sans-serif;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.r.best .v,.r.best .n{color:#8fb8ff;font-weight:700}
+.r.best .v,.r.best .n{color:#e3c35a;font-weight:700}
 .sep{border-top:1px dashed #2a4266;margin:4px 0}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #2a4266}
 .score div{font-size:13px;color:var(--on-mute)}
@@ -101,7 +101,7 @@ footer .btn.solid{background:var(--or);border-color:var(--or);color:var(--or-ink
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:scale(1.3);transform-origin:50% 48%}
 .me .name{font-size:clamp(52px,8vw,104px);margin-bottom:10px}
 .tagline{font-family:Archivo,Inter,sans-serif;font-weight:700;color:#d7e3f5;font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
-.seek{margin:0 0 22px;padding:12px 16px;border-left:4px solid #4c8dff;background:rgba(255,255,255,.07);border-radius:0 10px 10px 0;font-size:17px}
+.seek{margin:0 0 22px;padding:12px 16px;border-left:4px solid var(--or);background:rgba(255,255,255,.07);border-radius:0 10px 10px 0;font-size:17px}
 .seek b{color:var(--on)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:22px 0 26px;padding:18px 0;border-block:1px solid rgba(255,255,255,.15)}
 .facts div{font-size:14px;color:var(--on-mute)}
