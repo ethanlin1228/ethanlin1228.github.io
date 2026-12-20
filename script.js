@@ -30,6 +30,19 @@
     new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!paused) play(); }, { threshold: .3 }).observe(b);
   }
 
+  // Email links open a small card, since many visitors have no mail app set up.
+  const mail = document.getElementById("mail"), copy = document.getElementById("mail-copy");
+  for (const a of document.querySelectorAll('a[href^="mailto:"]:not([data-direct])'))
+    a.addEventListener("click", e => {
+      if (!mail.showModal) return;
+      e.preventDefault(); copy.textContent = "Copy address"; mail.showModal();
+    });
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("etl021@ucsd.edu"); copy.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(mail.querySelector(".addr")); copy.textContent = "Press copy on your keyboard"; }
+  });
+  mail.addEventListener("click", e => { if (e.target === mail) mail.close(); });
+
   // Projects: one open at a time. Without JavaScript all four stay visible.
   const cards = [...document.querySelectorAll(".play")];
   const open = card => cards.forEach(c => {
