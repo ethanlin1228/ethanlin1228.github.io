@@ -1,0 +1,45 @@
+{
+  // Cover card: tilts toward the pointer, flips on click.
+  const flip = document.getElementById("flip"), slot = flip.parentElement;
+  const calm = matchMedia("(prefers-reduced-motion:reduce)");
+  flip.addEventListener("click", () => {
+    flip.classList.remove("live");
+    flip.setAttribute("aria-pressed", flip.getAttribute("aria-pressed") !== "true");
+  });
+  slot.addEventListener("pointermove", e => {
+    if (calm.matches || e.pointerType === "touch") return;
+    const r = slot.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    flip.style.setProperty("--ry", x * 22 + "deg");
+    flip.style.setProperty("--rx", -y * 16 + "deg");
+    flip.style.setProperty("--sx", 50 + x * 100 + "%");
+  });
+  flip.addEventListener("transitionend", () => { if (slot.matches(":hover")) flip.classList.add("live"); });
+  slot.addEventListener("pointerleave", () => {
+    flip.classList.remove("live");
+    for (const p of ["--ry", "--rx", "--sx"]) flip.style.removeProperty(p);
+  });
+
+  // Swing video: plays while on screen; tap to pause.
+  for (const b of document.querySelectorAll(".vid")) {
+    const v = b.querySelector("video"); let paused = calm.matches;
+    const mark = () => b.classList.toggle("off", v.paused);
+    v.addEventListener("play", mark); v.addEventListener("pause", mark); mark();
+    const play = () => v.play().catch(mark);
+    b.addEventListener("click", () => { paused = !v.paused; paused ? v.pause() : play(); });
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!paused) play(); }, { threshold: .3 }).observe(b);
+  }
+
+  // Projects: one open at a time. Without JavaScript all four stay visible.
+  const cards = [...document.querySelectorAll(".play")];
+  const open = card => cards.forEach(c => {
+    c.setAttribute("aria-expanded", c === card);
+    document.getElementById(c.getAttribute("aria-controls")).hidden = c !== card;
+  });
+  cards.forEach(c => c.addEventListener("click", () => {
+    open(c);
+    const s = document.getElementById(c.getAttribute("aria-controls"));
+    if (s.getBoundingClientRect().top > innerHeight * .7) s.scrollIntoView({ block: "center" });
+  }));
+  open(cards.find(c => "#" + c.getAttribute("aria-controls") === location.hash) || cards[0]);
+}

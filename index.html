@@ -1,273 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ethan Lin Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE personal page, confident and sporty but tidy: a student who models data and pitches to leadership
-   IDEA a game-night box score: the hero is the scoreboard of his NBA model, the rest reads like a stat sheet
-   PICTURE Ethan's portrait in a plain frame; the model scoreboard leads the projects
-   COLOUR dark navy ground, white text, one muted gold accent used sparingly
-   TYPE Archivo 900 for name and figures, Inter for text
-   LAYOUT about-me hero: photo left, name, story, facts and links right; scoreboard opens the projects section; phone stacks photo then text */
-:root{color-scheme:dark;--bg:#0e1a2f;--ink:#f2f5fa;--mute:#a9b6c9;--line:#22324d;--card:#122139;--or:#c9a227;--or-ink:#0e1a2f;--board:#0a1426;--hero:#0a1426;--on:#ffffff;--on-mute:#a9b6c9}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3,.big{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800;text-wrap:balance}
-h3{font-size:20px;font-weight:700}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-nav{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--on);border-bottom:1px solid rgba(255,255,255,.12)}
-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
-nav b{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;margin-right:auto}
-nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
-nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
-.hero{background:var(--hero);color:var(--on)}
-.hero .btn{border-color:rgba(255,255,255,.7)}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}
-.name{font-size:clamp(56px,10vw,124px);font-weight:900}
-.lede{font-size:18px;max-width:34em;margin:0 0 16px}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:8px;font-weight:600;text-decoration:none;background:transparent}
-.btn.solid{background:var(--or);border-color:var(--or);color:var(--or-ink)}
-.hero .btn.solid{border-color:var(--or)}
-.btn:hover,.btn:focus-visible{background:#fff;border-color:#fff;color:var(--ink);outline:2px solid var(--or);outline-offset:2px}
-.board{background:var(--board);color:var(--on);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px)}
-.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:16px}
-.bhead h3{font-size:clamp(20px,2.4vw,26px)}
-.bhead p{margin:0;color:var(--on-mute);font-size:14px}
-.rows{display:grid;gap:8px}
-.r{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 3.4em;gap:14px;align-items:center;font-size:15px}
-.r .t{height:26px;background:#17284a;border-radius:4px;overflow:hidden}
-.r .f{height:100%;background:#4a5d7a;border-radius:4px;transform-origin:left;animation:grow .9s ease-out both}
-.r.x .f{background:#8ea2bf}
-.r.best .f{background:#c9a227}
-.r .v{font-family:Archivo,sans-serif;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.r.best .v,.r.best .n{color:#e3c35a;font-weight:700}
-.sep{border-top:1px dashed #2a4266;margin:4px 0}
-.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #2a4266}
-.score div{font-size:13px;color:var(--on-mute)}
-.score b{display:block;font-family:Archivo,sans-serif;font-size:clamp(26px,3.4vw,36px);color:#fff;line-height:1.1}
-@keyframes grow{from{transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){.r .f{animation:none}html{scroll-behavior:auto}}
-.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 48px;align-items:end;margin-bottom:28px}
-.sec-h p{margin:0;color:var(--mute);max-width:40em}
-.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px}
-.feat ul{padding-left:20px;margin:12px 0 18px}
-.feat li{margin-bottom:6px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-td:first-child{font-weight:700;white-space:nowrap}
-.rule{margin-top:16px;padding:14px 16px;border-left:4px solid var(--or);background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:18px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.card .k{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,4vw,44px);color:var(--or);line-height:1}
-.card .k small{font-size:15px;color:var(--mute);font-weight:500;margin-left:6px}
-.card p{margin:0;font-size:15px;color:var(--mute)}
-.card .when{font-size:13px;color:var(--mute);margin-top:auto;padding-top:6px}
-.alt{background:var(--card);border-block:1px solid var(--line)}
-.job{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
-.job:first-of-type{border-top:0}
-.job .d{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
-.job .d span{display:block;font-family:Inter,sans-serif;font-weight:400;color:var(--mute);font-size:14px;white-space:normal}
-.job h3 em{font-style:normal;font-weight:500;color:var(--mute);font-family:Inter,sans-serif;font-size:16px}
-.job ul{margin:8px 0 0;padding-left:20px}
-.job li{margin-bottom:4px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:32px 48px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{padding:6px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--bg)}
-.gpa{font-family:Archivo,sans-serif;font-weight:900;font-size:56px;color:var(--or);line-height:1}
-footer{background:var(--hero);color:var(--on)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
-footer h2{color:#fff}
-footer p{color:var(--on-mute);margin:10px 0 0}
-footer .btn{border-color:rgba(255,255,255,.7);color:var(--on)}
-footer .btn.solid{background:var(--or);border-color:var(--or);color:var(--or-ink)}
-.addr{font-size:14px;color:var(--on-mute);margin-top:10px}
-@media(max-width:900px){.top,.sec-h,.feat{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav a{font-size:14px}nav b{width:100%}.r{grid-template-columns:minmax(0,1fr) 3em;gap:4px 10px}.r .n{grid-column:1/-1;font-size:14px}.r .t{grid-column:1}.job{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
-.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 56px;align-items:center}
-.photo{margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:scale(1.3);transform-origin:50% 48%}
-.me .name{font-size:clamp(52px,8vw,104px);margin-bottom:10px}
-.tagline{font-family:Archivo,Inter,sans-serif;font-weight:700;color:#d7e3f5;font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
-.seek{margin:0 0 22px;padding:12px 16px;border-left:4px solid var(--or);background:rgba(255,255,255,.07);border-radius:0 10px 10px 0;font-size:17px}
-.seek b{color:var(--on)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:22px 0 26px;padding:18px 0;border-block:1px solid rgba(255,255,255,.15)}
-.facts div{font-size:14px;color:var(--on-mute)}
-.facts b{display:block;color:var(--on);font-size:17px;font-family:Archivo,Inter,sans-serif}
-@media(max-width:760px){.me{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:5/4;max-width:440px}}
-@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
-</style>
-</head>
-<body>
-<nav><div class="wrap"><b>Ethan Lin</b><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">Skills</a><a href="#contact">Contact</a></div></nav>
-
-<header class="hero band" id="top">
-  <div class="wrap me">
-    <figure class="photo"><img src="ethan.jpg" alt="Ethan Lin smiling in a navy suit and striped tie"></figure>
-    <div>
-      <h1 class="name">Ethan Lin</h1>
-      <p class="tagline">From box scores to boardrooms.</p>
-      <p class="seek"><b>Open to data, sports analytics and consulting internships.</b> Reach me at etl021@ucsd.edu.</p>
-      <p class="lede">I’m a Cognitive Science student at UC San Diego, specializing in Machine Learning and Neural Computation. I like working on problems where numbers meet people, whether I’m forecasting NBA player scoring, benchmarking campus operations, or pitching a stock to a panel of judges.</p>
-      <p class="lede">I was born in Los Angeles and grew up in Taiwan, and both places shaped how I see the world. Performing music was a big part of my childhood and inspired me to launch the New Taipei City chapter of The Back to Bach Project, which brought music lessons to more than 800 children.</p>
-      <div class="facts">
-        <div><b>UC San Diego</b>B.S. Cognitive Science, ML &amp; Neural Computation</div>
-        <div><b>June 2028</b>Expected graduation</div>
-        <div><b>3.60 GPA</b>Major GPA · Provost Honors</div>
-        <div><b>English &amp; Mandarin</b>Native in both</div>
-      </div>
-      <div class="links">
-        <a class="btn solid" href="mailto:etl021@ucsd.edu">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/ethan-lin2">LinkedIn</a>
-        <a class="btn" href="https://github.com/ethanlin1228">GitHub</a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Featured project: NBA Player Points Predictor</h2>
-      <p>Eclipse Sports Analytics at UC San Diego · Oct 2026 to present. Predicts how many points a player will score using only what is known before tipoff, and serves it through an interactive site.</p>
-    </div>
-    <section class="board" style="margin-bottom:36px" aria-label="NBA points model results">
-      <div class="score">
-        <div><b>4.48</b>best MAE (XGBoost D)</div>
-        <div><b>−3.4%</b>error vs season average</div>
-        <div><b>25,904</b>held-out player-games</div>
-        <div><b>27</b>XGBoost configs tuned</div>
-      </div>
-      <div class="bhead">
-        <h3>My NBA model beats every season-average baseline</h3>
-        <p>Mean absolute error, points per game · 2023-24 held-out season · lower is better</p>
-      </div>
-      <div class="rows" id="rows"></div>
-    </section>
-    <div class="feat">
-      <div>
-        <p><strong>Research question.</strong> How much do opponent matchup, usage rate and teammate availability improve a points forecast beyond a player's recent scoring form?</p>
-        <ul>
-          <li>Engineered position-specific defensive features and tuned 27 XGBoost configurations; the best model cut MAE 3.4% below a season-average baseline on 25,904 held-out games.</li>
-          <li>Expanded the player-game dataset with two more seasons (2024-25, 2025-26) via <code>nba_api</code>, and audited missing values, duplicates and outliers in Python.</li>
-          <li>Ran an ablation across four feature groups, with chronological train / validation / test splits (2015-22 / 2022-23 / 2023-24).</li>
-        </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">XGBoost</span><span class="tag">Jupyter</span><span class="tag">nba_api</span><span class="tag">Feature engineering</span></div>
-        <a class="btn solid" style="border-color:var(--ink);background:var(--ink);color:var(--bg)" href="https://github.com/ethanlin1228/eclipse-nba-points">View on GitHub</a>
-      </div>
-      <div>
-        <div class="scroll">
-          <table>
-            <thead><tr><th>Feature group</th><th>What goes in</th></tr></thead>
-            <tbody>
-              <tr><td>Form</td><td>Points over last 5 / 10 games and season, minutes, shot attempts, starter rate</td></tr>
-              <tr><td>Matchup</td><td>Opponent defensive rating and pace, home / away, rest days, back-to-backs</td></tr>
-              <tr><td>Usage</td><td>Usage rate last 5 / 10 and season, true shooting last 10</td></tr>
-              <tr><td>Teammates</td><td>Minutes, usage and count of regular teammates who are out</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="rule"><strong>The one rule:</strong> every feature must be computable before the game starts. Rolling stats are shifted one game, so a game never feeds its own prediction.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>More projects</h2>
-      <p>Finance, baseball analytics and consulting work, each with numbers that drove the recommendation.</p>
-    </div>
-    <div class="grid" id="cards"></div>
-  </div>
-</section>
-
-<section class="band" id="experience">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Experience</h2>
-      <p>Consulting, nonprofit leadership and a startup internship across San Diego, Taipei and Singapore.</p>
-    </div>
-    <div id="jobs"></div>
-  </div>
-</section>
-
-<section class="band alt" id="about">
-  <div class="wrap two">
-    <div>
-      <h2>Skills</h2>
-      <div class="chips" id="skills"></div>
-      <h3 style="margin-top:24px">Off the clock</h3>
-      <div class="chips" id="hobbies"></div>
-    </div>
-    <div>
-      <h2>Clubs and societies</h2>
-      <div class="chips" id="clubs"></div>
-    </div>
-  </div>
-</section>
-
-<footer class="band" id="contact">
-  <div class="wrap">
-    <div>
-      <h2>Let's talk analytics, strategy or basketball.</h2>
-      <p>Open to data, sports analytics and consulting internships.</p>
-      <p class="addr">etl021@ucsd.edu · linkedin.com/in/ethan-lin2 · github.com/ethanlin1228</p>
-    </div>
-    <div class="links">
-      <a class="btn solid" href="mailto:etl021@ucsd.edu">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/ethan-lin2">LinkedIn</a>
-      <a class="btn" href="https://github.com/ethanlin1228">GitHub</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-{
-  const models=[
-    ["Last-5 game average",4.77,"b"],["Last-10 game average",4.67,"b"],["Season-to-date average",4.64,"b"],
-    ["XGBoost A: form",4.51,"x"],["XGBoost B: + matchup",4.52,"x"],["XGBoost C: + usage",4.50,"x"],["XGBoost D: + teammates out",4.48,"x best"]
-  ];
-  const lo=4.3,hi=4.8;
-  document.getElementById("rows").innerHTML=models.map((m,i)=>
-    (i===3?'<div class="sep"></div>':'')+
-    `<div class="r ${m[2]==="b"?"":m[2]}"><span class="n">${m[0]}</span><div class="t"><div class="f" style="width:${((m[1]-lo)/(hi-lo)*100).toFixed(1)}%;animation-delay:${i*70}ms"></div></div><span class="v">${m[1].toFixed(2)}</span></div>`
-  ).join("");
-
-  const cards=[
-    ["11.58","P/E","Lululemon stock pitch","Research & Sustainability Committee, UCSD stock pitch competition. Assessed $10.58B revenue, $20.20B market cap and an 11.79% margin, forecast EBITDA changes and flagged material environmental risks.","Sep to Dec 2025"],
-    ["5","targets","MLB cost-per-WAR roster study","UCSB Sports Management Industry Academy. Three seasons of batting and salary data for 15+ players in Python and SQL; OPS+ and cost-per-WAR found five efficient targets under a $150M payroll.","Jun to Aug 2024"],
-    ["300+","responses","University Centers benchmarking","Triton Business Society data analyst on a 12-person pro bono team. Surveyed students, benchmarked 7 departments ($17.6M budget) against 4 UC peers, and delivered 4 recommendations.","Sep 2026 to present"]
-  ];
-  document.getElementById("cards").innerHTML=cards.map(c=>
-    `<article class="card"><div class="k">${c[0]}<small>${c[1]}</small></div><h3>${c[2]}</h3><p>${c[3]}</p><div class="when">${c[4]}</div></article>`).join("");
-
-  const jobs=[
-    ["Aug to Dec 2026","San Diego, CA","Triton Business Society","Strategy and Operations Consultant",["Assessed practices across 7 UC San Diego University Centers departments with a $17.6M annual budget.","Validated 300+ survey responses in Excel by standardizing categories and screening invalid submissions.","Benchmarked University Centers against 4 peer UC campuses and presented recommendations to senior leadership."]],
-    ["May 2023 to May 2025","New Taipei City","The Back to Bach Project","Regional Director",["Selected to launch and lead the New Taipei City chapter for strengths in music education and management.","Organized music theory and instrumental lessons for 800+ children, coordinating volunteers and operations.","Led 30+ school outreach events and recruited Taiwan chapter members, expanding student participation."]],
-    ["May to Aug 2023","Singapore","SmartStickies","Digital Content Intern",["Led QR-payment campaigns with fintech partners to promote in-store QR self-checkout.","Designed 35+ infographics on engagement and transaction trends for pitches to fintech and retail firms.","Analyzed 1,000+ NFC interaction records in Python to inform retail UX recommendations."]]
-  ];
-  document.getElementById("jobs").innerHTML=jobs.map(j=>
-    `<div class="job"><div class="d">${j[0]}<span>${j[1]}</span></div><div><h3>${j[2]} <em>· ${j[3]}</em></h3><ul>${j[4].map(b=>`<li>${b}</li>`).join("")}</ul></div></div>`).join("");
-
-  const chips=(id,a)=>document.getElementById(id).innerHTML=a.map(x=>`<span class="chip">${x}</span>`).join("");
-  chips("skills",["Python","SQL","R","XGBoost","pandas","Excel","HTML","Figma","Adobe Photoshop","Equity research"]);
-  chips("clubs",["Eclipse Sports Analytics","Engineering Innovators & Entrepreneurs","Taiwanese Student Association","Kesem","Club Table Tennis","Sigma Nu","Delta Sigma Pi"]);
-  chips("hobbies",["Basketball & the NBA","Golf","Running","Classical music","Country music","Charity work"]);
-}
-</script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Lin</title><meta name="description" content="Portfolio of Ethan Lin, a Cognitive Science student at UC San Diego working in data, sports analytics and consulting.">
+<meta property="og:title" content="Ethan Lin"><meta property="og:description" content="Portfolio of Ethan Lin, a Cognitive Science student at UC San Diego working in data, sports analytics and consulting."><meta property="og:image" content="https://ethanlin1228.github.io/img/cover.jpg"><meta property="og:url" content="https://ethanlin1228.github.io/"><meta name="theme-color" content="#b9d8f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='1' width='22' height='30' rx='4' fill='%237d1a37'/%3E%3Cpath d='M5 22L27 8v7L5 29z' fill='%23b9d8f0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="style.css?v=6"></head>
+<body><a class="skip" href="#projects">Skip to projects</a>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#career">Career</a><a href="#photos">Off the clock</a><a href="#about">About</a></nav>
+<header class="hero"><h1 aria-label="Ethan Lin"><span class="first">Ethan</span><span class="last">Lin</span></h1>
+<div class="slot"><button type="button" class="flip" id="flip" aria-pressed="false" aria-label="Ethan’s card. Flip it for his stats."><span class="face front"><img src="img/suit.jpg" width="900" height="1080" alt="Ethan in a navy suit and purple tie beside a flower-covered walkway" fetchpriority="high"><span class="plate"><b>Ethan Lin</b><span>Data &amp; strategy</span></span></span><span class="face back"><span><span><b>Los Angeles</b><small>Born. Grew up in Taiwan.</small></span><span><b>UC San Diego</b><small>B.S. Cognitive Science, Machine Learning and Neural Computation</small></span><span><b>June 2028</b><small>Expected graduation</small></span><span><b>3.60 GPA</b><small>In the major. Provost Honors.</small></span><span><b>Two languages</b><small>Native English and Mandarin</small></span><span><b>Clarinet</b><small>And a jump shot</small></span></span></span></button><p class="tip">Tap the card to flip it</p></div>
+<p class="say">From box scores to boardrooms.</p>
+<div class="go"><p>Cognitive Science and machine learning at UC San Diego, graduating June 2028. <b>Open to data, sports analytics and consulting internships.</b></p><div><a class="btn" href="mailto:etl021@ucsd.edu">Email me</a><a class="btn out" href="https://www.linkedin.com/in/ethan-lin2">LinkedIn</a><a class="btn out" href="https://github.com/ethanlin1228">GitHub</a></div></div></header>
+<div class="stripe"></div>
+<main><section class="hand band" id="projects"><div class="wrap"><h2>Pick a card</h2><p class="intro">Four projects in sports analytics, consulting and finance. Choose one to see how it went.</p><div class="fan"><button type="button" class="play p0" aria-expanded="true" aria-controls="nba"><span class="n">3.4%</span><span class="nl">lower error than a season-average baseline</span><svg class="cover" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true" aria-label="Average error in points: our model 4.48, season average 4.64, last ten games 4.67, last five games 4.77"><text class="h" x="36" y="58">lower is better</text><path d="M230 112H490" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><text x="36" y="118">Last 5 games</text><circle cx="452" cy="112" r="9" fill="var(--b)"/><text x="472" y="102" >4.77</text><path d="M230 168H490" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><text x="36" y="174">Last 10 games</text><circle cx="392" cy="168" r="9" fill="var(--b)"/><text x="412" y="158" >4.67</text><path d="M230 224H490" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><text x="36" y="230">Season average</text><circle cx="374" cy="224" r="9" fill="var(--b)"/><text x="394" y="214" >4.64</text><path d="M230 280H490" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><text x="36" y="286">Our model</text><circle cx="278" cy="280" r="13" fill="var(--a)"/><text x="298" y="270" >4.48</text></svg><span class="t">Predicting NBA scoring before tipoff</span></button><button type="button" class="play p1" aria-expanded="false" aria-controls="university-centers"><span class="n">310</span><span class="nl">students surveyed, 3 costed recommendations</span><img src="img/price-center.jpg" width="1280" height="720" alt=""><span class="t">Finding what students miss at Price Center</span></button><button type="button" class="play p2" aria-expanded="false" aria-controls="mlb"><span class="n">5</span><span class="nl">efficient targets under a $150M payroll</span><svg class="cover" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true" aria-label="Baseball field with five players circled"><path d="M280 318L60 98A311 311 0 0 1 500 98Z" fill="var(--f)"/><path d="M280 318L60 98A311 311 0 0 1 500 98ZM280 318l88-88-88-88-88 88Z" fill="none" stroke="var(--b)" stroke-width="3"/><g fill="currentColor"><path d="M270 308h20v12l-10 9-10-9zM358 220h20v20h-20zM270 132h20v20h-20zM182 220h20v20h-20z"/></g><g fill="none" stroke="var(--a)" stroke-width="5"><circle cx="148" cy="112" r="14"/><circle cx="280" cy="78" r="14"/><circle cx="412" cy="112" r="14"/><circle cx="222" cy="168" r="14"/><circle cx="346" cy="160" r="14"/></g><text class="h" x="28" y="318">five targets</text></svg><span class="t">Finding undervalued bats on a $150M payroll</span></button><button type="button" class="play p3" aria-expanded="false" aria-controls="lululemon"><span class="n">$186</span><span class="nl">price target, 13% above the share price</span><svg class="cover" viewBox="0 0 560 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="30" y="100">Bear</text><rect x="110" y="70" width="179" height="44" fill="var(--b)"/><text x="124" y="100" style="fill:#fff">$133</text><text x="30" y="184">Base</text><rect x="110" y="154" width="250" height="44" fill="var(--a)"/><text x="124" y="184" style="fill:#fff">$186</text><text x="30" y="268">Bull</text><rect x="110" y="238" width="293" height="44" fill="var(--b)"/><text x="124" y="268" style="fill:#fff">$217</text><path d="M331 50V300" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6"/><text x="331" y="332" text-anchor="middle">Share price $164</text></svg><span class="t">Pitching Lululemon to a panel of judges</span></button></div><article class="sheet" id="nba"><h3>How many points will he score tonight?</h3><p class="lead">We built a model and an interactive app that predict an NBA player’s next game, using only what’s known before tipoff.</p><dl class="meta"><div><dt>Role</dt><dd>Data analyst: features, tuning, evaluation</dd></div><div><dt>Timeline</dt><dd>Oct 2026 to present</dd></div><div><dt>Team</dt><dd>4 students, Eclipse Sports Analytics</dd></div><div><dt>Tools</dt><dd>Python, pandas, XGBoost, Streamlit</dd></div></dl><div class="glance"><div><h4>The problem</h4><p>A player’s season average is a strong guess, but it still misses by 4.64 points a game. It also ignores who’s injured, who’s rested and who he’s playing.</p></div><div><h4>What we found</h4><p>Recent form matters most. After that, knowing which teammates are out helps more than anything about the opponent.</p></div><div class=win><h4>The result</h4><p>An average miss of 4.48 points on a season the model never trained on, 3.4% better than the season average.</p></div></div><figure class="shot"><img src="img/nba-app.jpg" width="1036" height="868" alt="The points predictor app, forecasting 26.2 points for LeBron James at home against Boston with a likely range of 15 to 37" loading="lazy"><figcaption>The app: pick any of 541 players, set the opponent, rest and missing teammates, and get a prediction with a likely range.</figcaption></figure><div class="research"><h4>The data</h4><div><p><b>424K</b>player-games in the source data, 2010 to 2024</p><p><b>25,904</b>games in the final test season</p><p><b>27</b>XGBoost settings compared</p></div></div><h4 class="big">My part</h4><ul class="mine"><li><b>Engineered new features</b>Built measures of how many points each opponent allows to guards, forwards and centers, then added them to the app.</li><li><b>Tuned and compared models</b>Tested 27 XGBoost and 8 Random Forest settings, choosing on 2022-23 and scoring on 2023-24.</li><li><b>Measured what matters</b>Added inputs one group at a time to see what each was worth, then wrote up the results and made the charts.</li></ul><h4 class="big">Key findings</h4><div class="chart"><h4>The model beats every simple average</h4><p>Average miss in points per game, 2023-24 season. Further left is better; the axis starts at 4.40.</p><div class="r "><span>Last-5 game average</span><i style="--p:92.5%"></i><b>4.77</b></div><div class="r "><span>Last-10 game average</span><i style="--p:67.5%"></i><b>4.67</b></div><div class="r "><span>Season average</span><i style="--p:60.0%"></i><b>4.64</b></div><div class="r x"><span>Random Forest</span><i style="--p:32.5%"></i><b>4.53</b></div><div class="r x best"><span>XGBoost, our final model</span><i style="--p:20.0%"></i><b>4.48</b></div><div class="r axis"><div><span>4.40</span><span>4.60</span><span>4.80</span></div></div></div><div class="charts"><div><h5>Teammates matter more than matchups</h5><p>Points of error removed as each group was added</p><div class="bar"><span>Recent form</span><b>0.125</b><i style="--w:100.0%"></i></div><div class="bar"><span>Opponent, pace and rest</span><b>0.002</b><i style="--w:1.6%"></i></div><div class="bar"><span>Usage rate</span><b>0.009</b><i style="--w:7.2%"></i></div><div class="bar"><span>Teammates out</span><b>0.023</b><i style="--w:18.4%"></i></div><div class="bar"><span>Points allowed by position</span><b>0.000</b><i style="--w:0.0%"></i></div></div><div><h5>It wins for every type of player</h5><p>Average miss in points. Stars are the hardest to predict.</p><table class="vs"><thead><tr><th>Player</th><th>Our model</th><th>Season average</th></tr></thead><tbody><tr><th>Bench</th><td><b>3.48</b></td><td>3.63</td></tr><tr><th>Role player</th><td><b>4.80</b></td><td>4.97</td></tr><tr><th>Starter</th><td><b>5.83</b></td><td>5.99</td></tr><tr><th>Star</th><td><b>6.54</b></td><td>6.61</td></tr></tbody></table></div></div><h4 class="big after">How we kept the test fair</h4><ol class="path"><li><b>Train: 2015 to 2022</b>The model learns from seven past seasons</li><li><b>Choose: 2022-23</b>We pick the model and its settings</li><li><b>Test: 2023-24</b>We score it on a season it never trained on</li></ol><div class="invite"><h4 class="big">See how it was built</h4><a class="btn" href="https://github.com/ethanlin1228/eclipse-nba-points">View the code on GitHub</a></div></article><article class="sheet" id="university-centers"><h3>Price Center didn’t need more visitors. It needed to be discovered.</h3><p class="lead">A six-week consulting project for UC San Diego’s student union: find out what new students are missing, and recommend what to do about it.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Strategy and Operations Consultant</dd></div><div><dt>Timeline</dt><dd>Oct to Nov 2026, 6 weeks</dd></div><div><dt>Client</dt><dd>University Centers, UC San Diego</dd></div><div><dt>Team</dt><dd>About 14 students, Triton Business Society</dd></div></dl>
+<div class="glance"><div><h4>The problem</h4><p>Every student pays $117.37 a quarter for University Centers, whether they use it or not. It surveys students once a year, so it had little insight into what new students were missing.</p></div><div><h4>What we found</h4><p>76% of students already visit Price Center every week, yet up to 75% didn’t know key amenities existed. The gap is discovery, not foot traffic.</p></div><div class="win"><h4>The result</h4><p>Three costed recommendations and a three-quarter rollout plan, presented to senior leadership.</p></div></div>
+<img class="wide" src="img/price-center.jpg" width="1280" height="720" alt="Price Center plaza at UC San Diego, busy with students under blue umbrellas" loading="lazy">
+<div class="research"><h4>The research</h4><div><p><b>310</b>survey responses</p><p><b>25</b>student interviews</p><p><b>73%</b>first-years, the group we set out to understand</p></div></div>
+<h4 class="big">My part</h4><ul class="mine"><li><b>Made the survey data usable</b>Validated 300+ responses in Excel, standardizing categories and screening out invalid submissions.</li><li><b>Mapped the client</b>Assessed practices across 7 University Centers departments with a $17.6M annual budget.</li><li><b>Found the comparison</b>Evaluated University Centers against 4 peer UC campuses, and presented recommendations to senior leadership.</li></ul>
+<h4 class="big">Key findings</h4><div class="charts"><div><h5>Students don’t know what’s inside</h5><p>Share who didn’t know each amenity existed</p><div class="bar"><span>Commuter kitchenette</span><b>75%</b><i style="--w:75%"></i></div><div class="bar"><span>Napping areas</span><b>68%</b><i style="--w:68%"></i></div><div class="bar"><span>Computer labs</span><b>42%</b><i style="--w:42%"></i></div><div class="bar"><span>Karaoke rooms</span><b>41%</b><i style="--w:41%"></i></div><div class="bar"><span>Movie screenings</span><b>39%</b><i style="--w:39%"></i></div><div class="bar"><span>Game room</span><b>27%</b><i style="--w:27%"></i></div><div class="bar"><span>Study spaces</span><b>26%</b><i style="--w:26%"></i></div></div><div><h5>Most found Price Center by chance</h5><p>How students first found it</p><div class="bar"><span>Walking by</span><b>46%</b><i style="--w:46%"></i></div><div class="bar"><span>Orientation</span><b>28%</b><i style="--w:28%"></i></div><div class="bar"><span>Friends</span><b>20%</b><i style="--w:20%"></i></div><div class="bar"><span>Student orgs</span><b>3%</b><i style="--w:3%"></i></div><p class="aside">When students study or hang out elsewhere, 48% choose Geisel Library and 39% stay at their college.</p></div></div>
+<p class="say2">The interviews backed this up, and showed that knowing about something isn’t the same as using it.</p><ul class="talks"><li><b>21 of 25</b>didn’t know about the commuter kitchenette</li><li><b>0 of 25</b>regularly use the game room, though all of them know about it</li><li><b>3 of 25</b>stop at tabling events, though 18 know about them</li></ul>
+<h4 class="big">Three recommendations</h4><p class="under">Each one turns a visit students already make into a reason to stay and explore.</p><ol class="recs"><li><h5>Wayfinding kiosks</h5><p class="why">Up to 75% didn’t know key amenities existed.</p><p>Interactive indoor kiosks with a flat map of all 4 floors and QR codes, placed where students already gather.</p><dl><div><dt>Cost</dt><dd>$10K to $24K for 2 to 3 kiosks</dd></div><div><dt>How to measure it</dt><dd>Kiosk taps and QR scans against foot traffic</dd></div><div><dt>Trade-off</dt><dd>Permanent and easy to spot, but the highest cost</dd></div></dl></li><li><h5>Local pop-ups</h5><p class="why">28% come only for food.</p><p>Short pop-ups from San Diego vendors on the 2nd floor, to give students a reason to head upstairs.</p><dl><div><dt>Cost</dt><dd>$500 to $1K per pop-up</dd></div><div><dt>How to measure it</dt><dd>Customers served and foot traffic</dd></div><div><dt>Trade-off</dt><dd>Low cost and low risk, but takes staff time</dd></div></dl></li><li><h5>Student ambassadors</h5><p class="why">Only 2% found it through social media.</p><p>Trained students who table across campus and post about what’s inside.</p><dl><div><dt>Cost</dt><dd>About $10K for 10 ambassadors</dd></div><div><dt>How to measure it</dt><dd>Ambassador feedback</dd></div><div><dt>Trade-off</dt><dd>Relatable to students, but hard to measure directly</dd></div></dl></li></ol>
+<h4 class="big">How it would roll out</h4><ol class="path"><li><b>Fall: align</b>Confirm the budget, walk the building to pick locations, name an owner for each idea</li><li><b>Winter: pilot</b>Pop-ups first, then static signs, then 5 trained ambassadors</li><li><b>Spring: decide</b>Measure results and choose what to expand</li></ol>
+<h4 class="big">From the final presentation</h4><div class="slides"><img src="img/deck-solutions.jpg" width="1280" height="719" alt="Slide pairing three findings with three solutions: student ambassadors, pop-ups and wayfinding" loading="lazy"><img src="img/deck-summary.jpg" width="1280" height="719" alt="Summary slide listing each insight, recommendation and estimated cost" loading="lazy"></div>
+<h4 class="big">Reading the data honestly</h4><p class="under">Only about 84 transfers responded, so we treated transfer results as directional. Interviewees were mostly friends or students we met around the colleges, so those answers add depth to the survey and don’t stand in for the whole campus.</p>
+<div class="invite"><h4 class="big">Want to dig into this project?</h4><a class="btn" href="mailto:etl021@ucsd.edu">Email me</a></div></article><article class="sheet" id="mlb"><h3>Finding undervalued bats on a $150M payroll</h3><p class="who">UCSB Sports Management Industry Academy. Jun to Aug 2024. Python, SQL</p><div class="cols"><div><h4>The question</h4><p>With payroll capped at $150M, which hitters return the most wins for their salary?</p></div><div><h4>What I did</h4><ul><li>Pulled together three seasons of batting and salary data for 15+ players in Python and SQL.</li><li>Compared players on OPS+ and cost-per-WAR.</li><li>Led a sports venture pitch, presented to 10+ industry professionals.</li></ul></div><div><h4>The result</h4><p class="n">5</p><p>cost-efficient roster targets that fit under a $150M payroll.</p></div></div></article><article class="sheet" id="lululemon"><h3>Was Lululemon’s sell-off overdone? We said buy.</h3><p class="lead">A team stock pitch to a panel of judges, valuing Lululemon several ways and testing what could prove us wrong.</p><dl class="meta"><div><dt>Role</dt><dd>Research and Sustainability Committee</dd></div><div><dt>Timeline</dt><dd>Sep to Dec 2025</dd></div><div><dt>Team</dt><dd>Sustainable Investment Group, UC San Diego</dd></div><div><dt>Methods</dt><dd>DCF, comparable companies, regression</dd></div></dl><div class="glance"><div><h4>The question</h4><p>Lululemon traded at $163.55, 61% below its 52-week high. Was the business broken, or was the market too pessimistic?</p></div><div><h4>What we found</h4><p>It traded at 10.7 times earnings against 20 to 25 for peers, while keeping some of the best margins in the group.</p></div><div class=win><h4>The result</h4><p>A Buy rating with a $185.54 price target, 13% above the share price on November 6, 2025.</p></div></div><h4 class="big">My part</h4><ul class="mine"><li><b>Sized up the business</b>Assessed revenue, market value and profitability to ground the pitch.</li><li><b>Forecast earnings</b>Projected how EBITDA could change.</li><li><b>Screened the risks</b>Reviewed environmental exposure for anything material to the business.</li></ul><h4 class="big">Key findings</h4><div class="charts"><div><h5>Most methods pointed above the price</h5><p>Value per share, compared with a $163.55 share price</p><div class="bar"><span>DCF, bear case</span><b>$132.59</b><i style="--w:46.5%"></i></div><div class="bar"><span>DCF, base case (our target)</span><b>$185.54</b><i style="--w:65.0%"></i></div><div class="bar"><span>DCF, bull case</span><b>$216.82</b><i style="--w:76.0%"></i></div><div class="bar"><span>Peers, EV/EBITDA</span><b>$150.44</b><i style="--w:52.7%"></i></div><div class="bar"><span>Peers, EV/Revenue</span><b>$201.02</b><i style="--w:70.4%"></i></div><div class="bar"><span>Peers, P/E</span><b>$285.37</b><i style="--w:100.0%"></i></div></div><div><h5>Growth is coming from abroad</h5><p>Revenue growth, latest fiscal year in our model</p><div class="bar"><span>China Mainland</span><b>41.3%</b><i style="--w:100.0%"></i></div><div class="bar"><span>Rest of world</span><b>26.8%</b><i style="--w:64.9%"></i></div><div class="bar"><span>North America</span><b>3.9%</b><i style="--w:9.4%"></i></div><p class="aside">North America is still 75% of revenue, so slowing growth there is the main thing to watch.</p></div></div><h4 class="big after">Why buy, and what could go wrong</h4><ul class="mine"><li><b>Growth</b>A plan to reach $12.5B in revenue by 2026, led by men’s, digital and international sales.</li><li><b>Sustainability</b>A 100% preferred-materials goal for 2030 supports the brand but raises costs, so we built that into the forecast.</li><li><b>Risks</b>Tariffs, weak consumer confidence, and rivals such as Alo and Vuori.</li></ul><h4 class="big">From the final presentation</h4><div class="slides"><img src="img/lulu-revenue.jpg" width="1047" height="720" alt="Revenue build slide, breaking Lululemon revenue down by region from 2020 to 2025" loading="lazy"><img src="img/lulu-trends.jpg" width="1047" height="720" alt="Slide comparing Google search interest in Lululemon and competitors, with a regression against revenue" loading="lazy"></div><h4 class="big">How sure were we?</h4><p class="under">Not every method agreed. The bear case and the EV/EBITDA comparison both came out below the share price, and a DCF depends heavily on its growth and cost assumptions. This was a student competition from November 2025, not investment advice.</p><div class="invite"><h4 class="big">Want to talk through the valuation?</h4><a class="btn" href="mailto:etl021@ucsd.edu">Email me</a></div></article></div></section>
+<section class="career band" id="career"><div class="wrap"><h2>Career stats</h2><article class="season"><div><h3>Triton Business Society</h3><p>Strategy and Operations Consultant</p><p>San Diego, Aug to Dec 2026</p></div><p class="stat"><b>$17.6M</b>annual budget across the 7 departments we assessed</p><p class="stat"><b>300+</b>survey responses validated in Excel</p><p class="more">Assessed practices across 7 UC San Diego University Centers departments, standardized survey categories and screened invalid submissions, benchmarked against 4 peer UC campuses, and presented recommendations to senior leadership.</p></article><article class="season"><div><h3>The Back to Bach Project</h3><p>Regional Director</p><p>New Taipei City, May 2023 to May 2025</p></div><p class="stat"><b>800+</b>children given music lessons</p><p class="stat"><b>30+</b>school outreach events led</p><p class="more">Selected to launch and lead the New Taipei City chapter. Organized music theory and instrumental lessons, coordinated volunteers and operations, and recruited Taiwan chapter members.</p></article><article class="season"><div><h3>SmartStickies</h3><p>Digital Content Intern</p><p>Singapore, May to Aug 2023</p></div><p class="stat"><b>1,000+</b>NFC interaction records analyzed in Python</p><p class="stat"><b>35+</b>infographics designed for fintech and retail pitches</p><p class="more">Led QR-payment campaigns with fintech partners to promote in-store self-checkout, and turned the interaction data into retail UX recommendations.</p></article></div></section>
+<section class="photos band" id="photos"><div class="wrap"><h2>Off the clock</h2><p class="intro">Basketball, clarinet, golf, running and volunteering.</p>
+<div class="row"><figure class="pic big" style="--ar:0.717"><img src="img/jumper.jpg" width="900" height="1255" alt="Ethan rising for a jump shot in a navy uniform" loading="lazy"><figcaption>Game night</figcaption></figure><figure class="pic big" style="--ar:1.579"><img src="img/concert.jpg" width="1200" height="760" alt="Wind band standing on stage after a performance, clarinets in front" loading="lazy"><figcaption>Classical music</figcaption></figure></div>
+<div class="row"><figure class="pic" style="--ar:0.750"><button type="button" class="vid" aria-label="Golf swing video. Play or pause."><video src="img/golf.mp4" poster="img/golf.jpg" width="720" height="960" muted loop playsinline preload="none"></video></button><figcaption>Night range session</figcaption></figure><figure class="pic " style="--ar:0.800"><img src="img/natgeo.jpg" width="900" height="1125" alt="Ethan with a finisher’s medal at the Nat Geo Run in Taipei" loading="lazy"><figcaption>Nat Geo Run 21K, Taipei</figcaption></figure><figure class="pic big" style="--ar:1.404"><img src="img/classroom.jpg" width="1200" height="855" alt="Ethan volunteering at a local school, helping students with a writing activity" loading="lazy"><figcaption>Volunteering at local schools</figcaption></figure></div></div></section>
+<section class="bio band" id="about"><div class="wrap"><div class="top"><div><h2>Numbers meet people</h2><p>I’m a Cognitive Science student at UC San Diego, specializing in Machine Learning and Neural Computation. I like working on problems where numbers meet people, whether I’m forecasting NBA player scoring, benchmarking campus operations, or pitching a stock to a panel of judges.</p><p>I was born in Los Angeles and grew up in Taiwan, and both places shaped how I see the world. Performing music was a big part of my childhood and inspired me to launch the New Taipei City chapter of The Back to Bach Project, which brought music lessons to more than 800 children.</p></div><figure class="pic" style="--ar:0.833"><img src="img/cover.jpg" width="833" height="1000" alt="Ethan smiling in a navy suit and striped tie, hands on his backpack straps" loading="lazy"></figure></div>
+<div class="lists"><div><h3>Skills</h3><ul><li>Python, SQL, R</li><li>XGBoost, pandas</li><li>Excel, equity research</li><li>HTML</li><li>Figma, Adobe Photoshop</li></ul></div><div><h3>Clubs</h3><ul><li>Eclipse Sports Analytics</li><li>Engineering Innovators &amp; Entrepreneurs</li><li>Taiwanese Student Association</li><li>Kesem</li><li>Club Table Tennis</li><li>Sigma Nu</li><li>Delta Sigma Pi</li></ul></div><div><h3>Honors</h3><ul><li>Provost Honors, UC San Diego</li><li>Climate Science Olympiad semifinalist, top 10% of 37,500 participants</li></ul></div><div><h3>Also into</h3><ul><li>Basketball and the NBA</li><li>Golf</li><li>Running</li><li>Classical music</li><li>Country music</li><li>Charity work</li></ul></div></div></div></section></main>
+<div class="stripe"></div><footer><div class="wrap"><h2>Let’s talk analytics, strategy or basketball.</h2><div class="links"><a href="mailto:etl021@ucsd.edu">etl021@ucsd.edu</a><a href="https://www.linkedin.com/in/ethan-lin2">LinkedIn</a><a href="https://github.com/ethanlin1228">GitHub</a></div></div></footer><script src="script.js?v=6"></script></body></html>
