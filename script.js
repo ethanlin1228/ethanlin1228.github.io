@@ -43,6 +43,32 @@
   });
   mail.addEventListener("click", e => { if (e.target === mail) mail.close(); });
 
+  // Pitch deck: a sideways strip; the buttons move one slide at a time.
+  const deck = document.getElementById("deck"), at = document.getElementById("deck-at");
+  const turns = [...document.querySelectorAll("[data-step]")], pages = [...deck.children];
+  const step = () => pages[1].offsetLeft - pages[0].offsetLeft;
+  const page = () => deck.scrollLeft + deck.clientWidth >= deck.scrollWidth - 2 ? pages.length - 1 : Math.round(deck.scrollLeft / step());
+  let now = 0, rest, moving = false;
+  const show = i => {
+    now = i; at.textContent = `${i + 1} of ${pages.length}`;
+    turns[0].disabled = i === 0; turns[1].disabled = i === pages.length - 1;
+  };
+  for (const b of turns) b.addEventListener("click", () => {
+    show(Math.min(pages.length - 1, Math.max(0, now + +b.dataset.step)));
+    moving = true;
+    deck.scrollTo({ left: now * step(), behavior: calm.matches ? "auto" : "smooth" });
+  });
+  // Swiping: update once the strip comes to rest. A button's own scroll must arrive first.
+  const settle = () => {
+    if (moving && page() !== now) return;
+    moving = false; clearTimeout(rest);
+    rest = setTimeout(() => { if (!moving) show(page()); }, 150);
+  };
+  for (const e of ["pointerdown", "wheel", "touchstart", "keydown"])
+    deck.addEventListener(e, () => { moving = false; }, { passive: true });
+  deck.addEventListener("scroll", settle, { passive: true });
+  addEventListener("resize", settle); show(0);
+
   // Projects: one open at a time. Without JavaScript all four stay visible.
   const cards = [...document.querySelectorAll(".play")];
   const open = card => cards.forEach(c => {
